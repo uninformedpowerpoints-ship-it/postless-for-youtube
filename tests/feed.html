@@ -1,0 +1,80 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Postless test feed</title>
+<style>body * { display: block; }</style>
+<ytd-browse page-subtype="home">
+  <ytd-rich-section-renderer data-hide="Home shelf">
+    <ytd-rich-shelf-renderer>
+      <h2>New posts</h2>
+      <ytd-rich-item-renderer is-post><ytd-post-renderer>Image</ytd-post-renderer></ytd-rich-item-renderer>
+      <ytd-rich-item-renderer is-post>Text</ytd-rich-item-renderer>
+    </ytd-rich-shelf-renderer>
+  </ytd-rich-section-renderer>
+  <ytd-rich-section-renderer data-keep="Mixed shelf">
+    <ytd-rich-item-renderer is-post data-hide="Marked cell">Quiz</ytd-rich-item-renderer>
+    <ytd-rich-item-renderer data-keep="Neighbor video">Concert</ytd-rich-item-renderer>
+    <ytd-rich-item-renderer is-post="false" data-keep="Explicit false">Talking about Posts</ytd-rich-item-renderer>
+    <ytd-rich-item-renderer data-hide="Unmarked cell">
+      <div id="content"><ytd-post-renderer>Text</ytd-post-renderer></div>
+    </ytd-rich-item-renderer>
+    <ytm-shorts-lockup-view-model data-keep="Shorts">Short video</ytm-shorts-lockup-view-model>
+  </ytd-rich-section-renderer>
+  <ytd-continuation-item-renderer data-keep="Feed pagination">Load more</ytd-continuation-item-renderer>
+</ytd-browse>
+<ytd-tabbed-page-header>
+  <yt-tab-shape tab-title="Posts" data-hide="Posts tab">Posts</yt-tab-shape>
+  <yt-tab-shape tab-title="Community" data-hide="Community tab">Community</yt-tab-shape>
+  <yt-tab-shape tab-title="Publicaciones" data-hide="Spanish tab">Publicaciones</yt-tab-shape>
+  <yt-tab-shape tab-title="Videos" data-keep="Videos tab">Videos</yt-tab-shape>
+  <yt-tab-shape tab-title="Live" data-keep="Live tab">Live</yt-tab-shape>
+  <yt-tab-shape tab-title="Shorts" data-keep="Shorts tab">Shorts</yt-tab-shape>
+</ytd-tabbed-page-header>
+<ytd-shelf-renderer data-hide="Channel post shelf">
+  <yt-horizontal-list-renderer><div id="items"><ytd-post-renderer>Image</ytd-post-renderer></div></yt-horizontal-list-renderer>
+</ytd-shelf-renderer>
+<ytd-shelf-renderer data-keep="Mixed channel shelf">
+  <yt-horizontal-list-renderer>
+    <div id="items">
+      <ytd-post-renderer data-hide="Channel poll">Poll</ytd-post-renderer>
+      <yt-lockup-view-model data-keep="Video in channel shelf">Music</yt-lockup-view-model>
+    </div>
+  </yt-horizontal-list-renderer>
+</ytd-shelf-renderer>
+<ytd-backstage-post-thread-renderer data-hide="Thread including attachments">
+  <ytd-backstage-post-renderer><ytd-video-renderer>Shared video</ytd-video-renderer></ytd-backstage-post-renderer>
+</ytd-backstage-post-thread-renderer>
+<ytd-shared-post-renderer data-hide="Shared post">Repost</ytd-shared-post-renderer>
+<ytm-backstage-post-thread-renderer data-hide="Mobile thread">Mobile text</ytm-backstage-post-thread-renderer>
+<ytm-rich-item-renderer data-hide="Mobile post cell"><ytm-backstage-post-renderer>Quiz</ytm-backstage-post-renderer></ytm-rich-item-renderer>
+<ytm-video-with-context-renderer data-keep="Mobile video">Interview</ytm-video-with-context-renderer>
+<ytm-browse>
+  <div class="tab-content">
+    <ytm-item-section-renderer section-identifier="comment-item-section">
+      <lazy-list>
+        <ytm-backstage-post-thread-renderer>Mobile post</ytm-backstage-post-thread-renderer>
+        <ytm-continuation-item-renderer data-hide="Post-only pagination">More posts</ytm-continuation-item-renderer>
+      </lazy-list>
+    </ytm-item-section-renderer>
+    <ytm-item-section-renderer section-identifier="comment-item-section">
+      <lazy-list>
+        <ytm-comment-thread-renderer data-keep="Mobile comment">Reply</ytm-comment-thread-renderer>
+        <ytm-continuation-item-renderer data-keep="Comment pagination">More comments</ytm-continuation-item-renderer>
+      </lazy-list>
+    </ytm-item-section-renderer>
+  </div>
+</ytm-browse>
+<ytd-notification-renderer data-hide="Post notification"><a href="/post/Ug123">Post</a></ytd-notification-renderer>
+<ytd-notification-renderer data-keep="Video notification"><a href="/watch?v=123">Video</a></ytd-notification-renderer>
+<ytd-watch-flexy data-keep="Watch page">
+  <video controls data-keep="Player"></video>
+  <ytd-watch-metadata data-keep="Description"><a href="/post/Ug123">Read the post</a></ytd-watch-metadata>
+  <ytd-comment-thread-renderer data-keep="Comment"><a href="/post/Ug234">Community posts</a></ytd-comment-thread-renderer>
+  <yt-live-chat-poll-renderer data-keep="Chat poll">Vote</yt-live-chat-poll-renderer>
+  <ytd-playlist-panel-renderer data-keep="Playlist">Mix</ytd-playlist-panel-renderer>
+  <ytd-post-renderer data-hide="Related post">New post</ytd-post-renderer>
+  <ytd-compact-video-renderer data-keep="Related video">Up next</ytd-compact-video-renderer>
+</ytd-watch-flexy>
+<ytd-search>
+  <ytd-video-renderer data-keep="Search result"><a href="/watch?v=1">Community Posts</a></ytd-video-renderer>
+  <ytd-channel-renderer data-keep="Channel result">Posts</ytd-channel-renderer>
+</ytd-search>

@@ -1,0 +1,104 @@
+/* Scoped to the extension's one switch. Matching stays live as YouTube recycles
+   elements, appends results and navigates between pages without a reload. */
+html[data-postless-enabled] {
+  /* Full threads, compact cards, reposts and mobile cards. Never match video
+     titles, arbitrary links to posts, comment text or standalone polls. */
+  ytd-backstage-post-thread-renderer,
+  ytd-backstage-post-renderer,
+  ytd-shared-post-renderer,
+  ytd-post-renderer,
+  ytm-backstage-post-thread-renderer,
+  ytm-backstage-post-renderer,
+  ytm-shared-post-renderer,
+  ytm-post-renderer,
+  yt-post-view-model,
+  yt-community-post-view-model {
+    display: none !important;
+  }
+
+  /* Remove the cell as well as its content so the next video can move up. */
+  :is(ytd-rich-item-renderer, ytm-rich-item-renderer)[is-post]:not([is-post="false"]),
+  :is(ytd-rich-item-renderer, ytm-rich-item-renderer):has(
+    ytd-post-renderer, ytd-backstage-post-thread-renderer, ytd-backstage-post-renderer,
+    ytd-shared-post-renderer, ytm-backstage-post-thread-renderer, ytm-backstage-post-renderer,
+    ytm-shared-post-renderer, ytm-post-renderer, yt-post-view-model, yt-community-post-view-model
+  ) {
+    display: none !important;
+  }
+
+  /* Collapse a dedicated Home shelf only when all rich cells are marked
+     as posts. Keep mixed shelves, recommendations and continuation controls. */
+  :is(ytd-rich-section-renderer, ytd-rich-shelf-renderer):has(ytd-rich-item-renderer[is-post]):not(:has(
+    ytd-rich-item-renderer:not([is-post]), ytd-rich-item-renderer[is-post="false"],
+    ytd-video-renderer, ytd-rich-grid-media, yt-lockup-view-model,
+    ytd-reel-shelf-renderer, ytm-shorts-lockup-view-model, ytd-playlist-renderer
+  )) {
+    display: none !important;
+  }
+
+  /* Channel home uses a horizontal list, unlike the rich grid on Home. */
+  ytd-shelf-renderer:has(yt-horizontal-list-renderer #items > ytd-post-renderer):not(:has(
+    yt-horizontal-list-renderer #items > :not(ytd-post-renderer, ytd-continuation-item-renderer)
+  )) {
+    display: none !important;
+  }
+
+  /* A post-only list would otherwise keep its load-more trigger in the
+     viewport. Leave mixed feeds, video pagination and replies alone. */
+  ytd-backstage-items ytd-continuation-item-renderer,
+  ytm-browse .tab-content ytm-item-section-renderer[section-identifier="comment-item-section"]:has(
+    > lazy-list > ytm-backstage-post-thread-renderer
+  ):not(:has(
+    > lazy-list > :not(ytm-backstage-post-thread-renderer, ytm-continuation-item-renderer)
+  )) > lazy-list > ytm-continuation-item-renderer {
+    display: none !important;
+  }
+
+  /* Explain an otherwise empty Posts page, including bookmarked posts.
+     These containers are separate from the watch page's comment section. */
+  ytd-backstage-items:has(ytd-backstage-post-thread-renderer)::before,
+  ytm-browse .tab-content ytm-item-section-renderer:is(
+    [section-identifier="comment-item-section"], [section-identifier="backstage-item-section"]
+  ):has(> lazy-list > ytm-backstage-post-thread-renderer)::before {
+    content: "Postless is hiding community posts. Use the extension switch to show them.";
+    display: block;
+    padding: 24px 16px;
+    color: var(--yt-spec-text-secondary, inherit);
+    font: 14px/1.5 system-ui, sans-serif;
+    text-align: center;
+  }
+
+  /* Mobile direct links repeat the post text in the top bar. Keep the
+     Home, Search and menu controls on both sides of the title working. */
+  ytm-app:has(
+    ytm-browse ytm-item-section-renderer[section-identifier="backstage-item-section"]
+    > lazy-list > ytm-backstage-post-thread-renderer
+  ) > ytm-mobile-topbar-renderer [data-mode="browse"] h1.mobile-topbar-title {
+    visibility: hidden !important;
+  }
+
+  /* A post notification is identified by its own destination. A link in a
+     video description, comment or live chat must remain usable. */
+  :is(ytd-notification-renderer, ytm-notification-renderer):has(
+    > a[href^="/post/"], > #content > a[href^="/post/"]
+  ) {
+    display: none !important;
+  }
+
+  /* Current channel tabs often expose a translated title and no link.
+     Limit label matching to actual channel navigation elements. */
+  :is(ytd-tabbed-page-header, ytd-c4-tabbed-header-renderer, ytm-browse) :is(
+    yt-tab-shape, tp-yt-paper-tab
+  ):is(
+    [tab-title="Posts"], [tab-title="Community"], [tab-title="Publicaciones"],
+    [tab-title="Beiträge"], [tab-title="Post"], [tab-title="投稿"], [tab-title="게시물"],
+    [tab-title="帖子"], [tab-title="貼文"], [tab-title="पोस्ट"], [tab-title="Postingan"],
+    [tab-title="Записи"], [tab-title="المنشورات"], [tab-title="Gönderiler"],
+    [tab-title="Posty"], [tab-title="Bài đăng"], [tab-title="โพสต์"], [tab-title="Дописи"]
+  ),
+  :is(ytd-tabbed-page-header, ytd-c4-tabbed-header-renderer, ytm-browse) [role="tab"]:has(
+    a[href$="/posts"], a[href$="/community"]
+  ) {
+    display: none !important;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "categories": {
+    "firefox": ["photos-music-videos", "appearance"]
+  },
+  "summary": {
+    "en-US": "Hide YouTube community posts, including polls, images and reposts. One switch brings them back across open YouTube tabs."
+  },
+  "description": {
+    "en-US": "Postless hides community posts by default. Open its Firefox toolbar menu to show them again without reloading.\n\nIt targets post cards, post threads, dedicated post shelves and recognized channel Posts tabs on the desktop and mobile YouTube websites. Videos, Shorts, playlists, video comments and live chat stay available. It does not change subscriptions or YouTube account settings.\n\nThe filter runs locally and stores just one on/off preference. It sends no data and contains no analytics. If YouTube was already open during installation, reload those tabs once. New YouTube layouts may need filter updates.\n\nIndependent project. No affiliation with YouTube or Google."
+  },
+  "homepage": {
+    "en-US": "https://github.com/uninformedpowerpoints-ship-it/postless-for-youtube"
+  },
+  "support_url": {
+    "en-US": "https://github.com/uninformedpowerpoints-ship-it/postless-for-youtube/issues"
+  },
+  "requires_payment": false,
+  "version": {
+    "license": "all-rights-reserved",
+    "approval_notes": "No build step. All code is readable in the package. Visit https://www.youtube.com/@YouTube/posts and open the toolbar popup. Turn off Hide community posts to reveal the posts and tab. Turn it on again. Compare the channel home, Videos and Shorts tabs. The content script reads a local boolean and changes a single root attribute. CSS handles newly inserted items. No account is needed for these checks."
+  }
+}
