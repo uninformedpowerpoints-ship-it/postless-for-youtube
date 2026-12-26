@@ -4,9 +4,13 @@ Hide YouTube community posts with a single Firefox switch. Filtering starts on. 
 
 <img src="docs/switch.png" width="312" alt="Firefox popup with Hide community posts switched on">
 
-## Try it in Firefox
+## Install in Firefox
 
-The [1.0.0 preview ZIP](https://github.com/uninformedpowerpoints-ship-it/postless-for-youtube/releases/download/v1.0.0/postless_for_youtube-1.0.0.zip) is unsigned. Firefox can load it temporarily for testing. A permanent installation requires a Mozilla signature.
+Version 1.0.0 was submitted to Mozilla on December 26, 2026 UTC. The [Firefox Add-ons listing](https://addons.mozilla.org/firefox/addon/postless-for-youtube/) becomes available after approval. Choose **Add to Firefox** there for a signed installation and automatic updates.
+
+### Temporary testing
+
+The [1.0.0 preview ZIP](https://github.com/uninformedpowerpoints-ship-it/postless-for-youtube/releases/download/v1.0.0/postless_for_youtube-1.0.0.zip) is unsigned. You can try it in desktop Firefox while Mozilla reviews the submission.
 
 1. Download the ZIP and open `about:debugging#/runtime/this-firefox` in desktop Firefox 140 or later.
 2. Click **Load Temporary Add-on** and select the ZIP. If using a checkout, select [extension/manifest.json](extension/manifest.json).
